@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maru.app/schemas/v1/manifest.schema.json",
+  "title": "PluginManifest",
+  "description": "Manifest descriptor required in every Maru plugin package (manifest.json).",
+  "type": "object",
+  "required": ["id", "name", "version", "pluginApi", "minHostApi", "entry", "permissions", "allowedHosts", "sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9_-]+)+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "versionName": { "type": ["string", "null"] },
+    "pluginApi": { "type": "string", "minLength": 1 },
+    "minHostApi": { "type": "integer", "minimum": 1 },
+    "entry": { "type": "string", "minLength": 1 },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["network", "storage", "settings.read", "settings.write", "crypto"]
+      }
+    },
+    "allowedHosts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "allowCleartext": { "type": "boolean", "default": false },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "lang": { "type": ["string", "null"] },
+    "description": { "type": ["string", "null"] },
+    "icon": { "type": ["string", "null"] },
+    "author": { "type": ["string", "null"] }
+  }
+}

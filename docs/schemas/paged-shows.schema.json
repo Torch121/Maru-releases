@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maru.app/schemas/v1/paged-shows.schema.json",
+  "title": "Paged<Show>",
+  "description": "Standard paginated response returned by Provider.search(query, page).",
+  "type": "object",
+  "required": ["items", "page", "hasNextPage"],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/Show"
+      }
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "hasNextPage": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "Show": {
+      "type": "object",
+      "required": ["id", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "posterUrl": { "type": ["string", "null"], "pattern": "^https?://.+" },
+        "bannerUrl": { "type": ["string", "null"], "pattern": "^https?://.+" },
+        "year": { "type": ["integer", "null"], "minimum": 1900, "maximum": 2100 },
+        "format": { "type": ["string", "null"] },
+        "rating": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "summary": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maru.app/schemas/v1/show-details.schema.json",
+  "title": "ShowDetails",
+  "description": "Detailed media metadata returned by Provider.details(showId).",
+  "type": "object",
+  "required": ["id", "title"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "alternativeTitles": {
+      "type": "array",
+      "maxItems": 500,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "posterUrl": { "type": ["string", "null"], "pattern": "^https?://.+" },
+    "bannerUrl": { "type": ["string", "null"], "pattern": "^https?://.+" },
+    "synopsis": { "type": ["string", "null"] },
+    "genres": {
+      "type": "array",
+      "maxItems": 500,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "status": { "type": ["string", "null"] },
+    "year": { "type": ["integer", "null"], "minimum": 1900, "maximum": 2100 },
+    "format": { "type": ["string", "null"] },
+    "studio": { "type": ["string", "null"] },
+    "score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+    "totalEpisodes": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}

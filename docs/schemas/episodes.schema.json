@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maru.app/schemas/v1/episodes.schema.json",
+  "title": "EpisodeList",
+  "description": "Episode list returned by Provider.episodes(showId).",
+  "type": "array",
+  "maxItems": 500,
+  "items": {
+    "type": "object",
+    "required": ["id", "number", "title"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "number": { "type": "integer", "minimum": 0 },
+      "title": { "type": "string", "minLength": 1 },
+      "thumbnailUrl": { "type": ["string", "null"], "pattern": "^https?://.+" },
+      "durationSec": { "type": ["integer", "null"], "minimum": 0 },
+      "isFiller": { "type": "boolean" },
+      "airedAt": { "type": ["string", "null"] }
+    }
+  }
+}
