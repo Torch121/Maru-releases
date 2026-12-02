@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting an issue! Please run `./manage.sh info` (if building from source) or copy your App Version from **Settings > About**.
+        Thanks for reporting an issue! Please include your App Version from **Settings > Advanced > About Maru**.
   - type: textarea
     id: description
     attributes:
